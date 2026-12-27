@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c36">
+<title>Self Love</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#eef4f1;--card:#fff;--ink:#12302b;--mut:#5b736d;--line:#cfdfd9;--on:#146b5a;--hero:#123c36;--tea:#b5651d}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1a18;--card:#142623;--ink:#e6f2ee;--mut:#93ada6;--line:#27433d;--on:#2f9e86;--hero:#10302b;--tea:#d4873f}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:520px;padding:14px;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{background:var(--hero);color:#fff;border-radius:20px;padding:18px}h1{margin:0;font:600 1.5rem Georgia,serif}
+h2{font:600 1.05rem Georgia,serif;margin:0 0 8px}section{background:var(--card);border-radius:14px;padding:14px;margin-top:12px}
+button,input,textarea,.file{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+input,textarea{width:100%}button,.file{cursor:pointer}.on{background:var(--on);color:#fff;border-color:var(--on)}
+.tick{display:block;width:100%;text-align:left;margin-top:6px}.tick.on::before{content:"✓ "}
+.row{display:flex;gap:8px;align-items:center;margin-top:6px}.row>*{flex:1}.mut,small{color:var(--mut)}header small{color:#cfe6df}
+.cup.on{background:var(--tea);border-color:var(--tea)}#heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+#heat i{aspect-ratio:1;border-radius:4px;background:var(--line);position:relative;overflow:hidden}#heat b{position:absolute;inset:0;background:var(--on)}
+svg{width:100%;height:110px}
+</style></head><body>
+<header><h1>Self Love</h1><div id="left"></div><div id="score"></div><small id="streak"></small></header>
+<section class="row"><button id="prev" aria-label="Previous day">‹</button><strong id="day" style="flex:4;text-align:center"></strong><button id="next" aria-label="Next day">›</button></section>
+<section><h2>Last night’s sleep</h2><div class="row"><label>Slept<input type="time" id="sleep"></label><label>Woke<input type="time" id="wake"></label></div><small id="sleepMsg"></small></section>
+<section><h2>Tea, three at most</h2><div class="row" id="tea"></div><div data-g="noEmpty:Water or a bite before the first tea"></div></section>
+<section><h2>Meals</h2><div data-g="meal1:Meal 1 with protein|meal2:Meal 2 with protein and vegetables, 3 hours before bed"></div><div class="row"><input id="snack" placeholder="Snack or acidity trigger"></div></section>
+<section><h2>Movement</h2><div data-g="walk1:10-minute walk after meal 1|walk2:10-minute walk after meal 2|workout:4-move circuit"></div><small>Mon, Wed, Fri: chair squats 2×10, wall push-ups 2×10, glute bridges 2×12, dead bugs 2×8 a side. Stop if anything hurts.</small></section>
+<section><h2>Study, work and skin</h2><div data-g="gate:GATE prep, 9:00 to 11:30|intern:Internship, 30 minutes to 3 hours|spf:Sunscreen"></div><div class="row"><textarea id="note" placeholder="GATE: topic, PYQs solved, next step"></textarea></div></section>
+<section><h2>How you felt</h2>Acidity (5 is worst)<div class="row" id="acidity"></div>Energy (5 is best)<div class="row" id="energy"></div></section>
+<section><h2>Last 28 days</h2><div id="heat"></div></section>
+<section><h2>Weekly weigh-in</h2><div class="row"><input id="kg" type="number" step="0.1" placeholder="kg, for the day shown"><button id="saveKg">Save weight</button></div><small id="kgText"></small><svg id="chart" viewBox="0 0 300 100" preserveAspectRatio="none"></svg></section>
+<section><h2>Backup</h2><div class="row"><button id="exp">Export backup</button><label class="file">Import backup<input id="imp" type="file" accept=".json" hidden></label></div><small>Data stays on this phone. Export every two weeks.</small></section>
+<script src="app.js"></script></body></html>
